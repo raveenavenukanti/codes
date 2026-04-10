@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Academic Performance</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --text: #1e293b;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.1);
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      font-family: Inter, system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+
+    .container {
+      width: min(1080px, 100%);
+      display: grid;
+      gap: 24px;
+    }
+
+    header {
+      text-align: center;
+      padding: 28px 24px;
+      border-radius: 24px;
+      background: var(--panel);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -0.04em;
+      color: var(--text);
+    }
+
+    p.lead {
+      margin: 0;
+      color: #64748b;
+      max-width: 60ch;
+      margin-inline: auto;
+      line-height: 1.7;
+    }
+
+    .card {
+      background: var(--panel);
+      border-radius: 24px;
+      padding: 28px;
+      display: grid;
+      gap: 20px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .student-info {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .info-item {
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+    }
+
+    .info-item strong {
+      display: block;
+      font-size: 0.9rem;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+
+    .info-item span {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .performance-overview {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+
+    .metric {
+      text-align: center;
+      padding: 20px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+    }
+
+    .metric .value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: block;
+    }
+
+    .metric .label {
+      font-size: 0.9rem;
+      color: #64748b;
+      margin-top: 8px;
+    }
+
+    .subjects-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+
+    .subject {
+      padding: 20px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .subject-info h4 {
+      margin: 0 0 4px;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    .subject-info .teacher {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    .grade {
+      font-size: 1.5rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 8px;
+      min-width: 50px;
+      text-align: center;
+    }
+
+    .grade.A { background: var(--success); color: white; }
+    .grade.B { background: #22c55e; color: white; }
+    .grade.C { background: var(--warning); color: white; }
+    .grade.D { background: #f97316; color: white; }
+    .grade.F { background: var(--danger); color: white; }
+
+    .chart-container {
+      height: 300px;
+      position: relative;
+    }
+
+    footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.93rem;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 24px 10px;
+      }
+      .subjects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Academic Performance Dashboard</h1>
+      <p class="lead">View detailed academic performance, grades, and progress for the current semester.</p>
+    </header>
+
+    <section class="card">
+      <h2>Student Information</h2>
+      <div class="student-info">
+        <div class="info-item">
+          <strong>Name</strong>
+          <span>John Doe</span>
+        </div>
+        <div class="info-item">
+          <strong>Student ID</strong>
+          <span>12345678</span>
+        </div>
+        <div class="info-item">
+          <strong>Grade Level</strong>
+          <span>12th Grade</span>
+        </div>
+        <div class="info-item">
+          <strong>School Year</strong>
+          <span>2023-2024</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Performance Overview</h2>
+      <div class="performance-overview">
+        <div class="metric">
+          <span class="value">3.7</span>
+          <span class="label">GPA</span>
+        </div>
+        <div class="metric">
+          <span class="value">85%</span>
+          <span class="label">Average</span>
+        </div>
+        <div class="metric">
+          <span class="value">6</span>
+          <span class="label">Subjects</span>
+        </div>
+        <div class="metric">
+          <span class="value">A-</span>
+          <span class="label">Grade</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Subject Grades</h2>
+      <div class="subjects-grid">
+        <div class="subject">
+          <div class="subject-info">
+            <h4>Mathematics</h4>
+            <div class="teacher">Mr. Smith</div>
+          </div>
+          <div class="grade A">A</div>
+        </div>
+        <div class="subject">
+          <div class="subject-info">
+            <h4>English Literature</h4>
+            <div class="teacher">Ms. Johnson</div>
+          </div>
+          <div class="grade B">B+</div>
+        </div>
+        <div class="subject">
+          <div class="subject-info">
+            <h4>Physics</h4>
+            <div class="teacher">Dr. Brown</div>
+          </div>
+          <div class="grade A">A-</div>
+        </div>
+        <div class="subject">
+          <div class="subject-info">
+            <h4>Chemistry</h4>
+            <div class="teacher">Mrs. Davis</div>
+          </div>
+          <div class="grade B">B</div>
+        </div>
+        <div class="subject">
+          <div class="subject-info">
+            <h4>History</h4>
+            <div class="teacher">Mr. Wilson</div>
+          </div>
+          <div class="grade C">C+</div>
+        </div>
+        <div class="subject">
+          <div class="subject-info">
+            <h4>Computer Science</h4>
+            <div class="teacher">Ms. Garcia</div>
+          </div>
+          <div class="grade A">A</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>Sample data for demonstration purposes. In a real application, this would connect to a student information system.</footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // Optional: Add a simple chart for grades
+    const ctx = document.createElement('canvas');
+    ctx.style.width = '100%';
+    ctx.style.height = '300px';
+    document.querySelector('.chart-container').appendChild(ctx);
+
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Math', 'English', 'Physics', 'Chemistry', 'History', 'CS'],
+        datasets: [{
+          label: 'Grades',
+          data: [95, 88, 92, 85, 78, 96],
+          backgroundColor: 'rgba(59, 130, 246, 0.6)',
+          borderColor: 'rgba(59, 130, 246, 1)',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 100
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
